@@ -16,9 +16,7 @@ rsync -a --delete build/site/ "$MD/docs/field/"
 python3 tools/commons.py stage >/dev/null && python3 tools/commons.py upload --if-ready   # Wikimedia Commons, once a login and approval exist
 if [[ "${1:-}" != "--no-push" ]] && [[ -n "$(git status --porcelain -- docs data photos tools)" ]]; then
   git add docs data photos tools
-  git commit -q -m "Field: sessions to $(ls data/sessions | sort | tail -1 | sed 's/\.json//')
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  git commit -q -m "Field: sessions to $(ls data/sessions | sort | tail -1 | sed 's/\.json//')"
   "$HOME/.claude/bin/pr-push" "$PWD" "Field: refresh from the session files"
 fi
 echo "field refreshed: $(ls data/sessions | wc -l | tr -d ' ') sessions"
